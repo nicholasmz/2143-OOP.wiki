@@ -39,5 +39,4 @@
 ## Other
 - [[Exception Handling]]
 - [[File I/O in OOP]]
-- [[Templates in C++]]
 - [[Smart Pointers]]
