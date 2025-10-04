@@ -1,7 +1,7 @@
-###Definition:
+**Definition:**
 Methods are functions defined inside a class. They describe the behaviors or actions that objects of the class can perform.
 
-C++ Example
+### C++ Example
 #include <iostream>
 using namespace std;
 
