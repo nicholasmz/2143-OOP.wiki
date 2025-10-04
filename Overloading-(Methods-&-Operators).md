@@ -1,11 +1,10 @@
-# Polymorphism  
+# Overloading (Methods & Operators)  
 
 **Definition:**  
-Polymorphism means "many forms." In OOP, it allows objects of different classes to be treated as objects of a common base class, while each object can provide its own specific behavior.  
+Overloading allows multiple methods or operators to have the same name but work differently depending on their parameters or usage.  
 
-There are two main types:  
-- **Compile-time polymorphism** (method/operator overloading)  
-- **Run-time polymorphism** (using virtual functions)  
+- **Method Overloading:** Same method name, different parameter lists.  
+- **Operator Overloading:** Giving custom meanings to operators (like `+`, `-`, `==`) for user-defined types.  
 
 ---
 
@@ -14,38 +13,37 @@ There are two main types:
 #include <iostream>
 using namespace std;
 
-// Base class
-class Animal {
+class Math {
 public:
-    virtual void speak() {   // virtual function for runtime polymorphism
-        cout << "Animal makes a sound" << endl;
+    // Method Overloading
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    double add(double a, double b) {
+        return a + b;
     }
 };
 
-// Derived class
-class Dog : public Animal {
+class Complex {
 public:
-    void speak() override {
-        cout << "Dog barks" << endl;
-    }
-};
+    int real, imag;
 
-// Another derived class
-class Cat : public Animal {
-public:
-    void speak() override {
-        cout << "Cat meows" << endl;
+    Complex(int r, int i) : real(r), imag(i) {}
+
+    // Operator Overloading
+    Complex operator + (const Complex& other) {
+        return Complex(real + other.real, imag + other.imag);
     }
 };
 
 int main() {
-    Animal* a1 = new Dog();
-    Animal* a2 = new Cat();
+    Math m;
+    cout << "Int add: " << m.add(5, 10) << endl;
+    cout << "Double add: " << m.add(3.5, 2.5) << endl;
 
-    a1->speak();  // Dog barks
-    a2->speak();  // Cat meows
-
-    delete a1;
-    delete a2;
+    Complex c1(2, 3), c2(1, 7);
+    Complex c3 = c1 + c2;  // uses overloaded operator
+    cout << "Complex sum: " << c3.real << " + " << c3.imag << "i" << endl;
 }
 ```
