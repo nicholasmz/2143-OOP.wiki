@@ -1,10 +1,12 @@
-Instance Variables
+# Instance Variables  
 
-Definition:
-Instance variables are the data members (attributes) of a class. Each object of a class has its own copy of these variables.
+**Definition:**  
+Instance variables are data members inside a class. Each object of the class gets its own copy of these variables, allowing objects to store their own unique data.  
 
-C++ Example:
+---  
 
+### C++ Example
+```cpp
 #include <iostream>
 using namespace std;
 
